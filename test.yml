@@ -1,0 +1,11 @@
+- name: Gather EC2 instance metadata and tags
+  hosts: all  # Or your EC2 instances if you're running from inside them
+  gather_facts: false
+  tasks:
+    - name: Get EC2 instance metadata facts
+      amazon.aws.ec2_metadata_facts:
+      register: ec2_facts
+
+    - name: Display instance tags
+      debug:
+        msg: "{{ ec2_facts }}"

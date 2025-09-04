@@ -1,0 +1,9 @@
+---
+# tasks file for roles/tagscheck
+ - name: Get EC2 metadata facts
+   amazon.aws.ec2_metadata_facts:
+
+ - name: Set hostname to tag Name
+   hostname:
+     name: "{{ hostvars[inventory_hostname]['tags']['Name'] }}"
+

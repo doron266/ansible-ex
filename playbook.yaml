@@ -1,0 +1,17 @@
+---
+- name: Update servers according to their tags
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Get EC2 metadata facts
+      amazon.aws.ec2_metadata_facts:
+    
+    - name: Set hostname to tag Name
+      hostname:
+        name: "{{ hostvars[inventory_hostname]['tags']['Name'] }}"
+
+    - name: Including role by service
+      include_role:
+        name: "ansible-role-{{ hostvars[inventory_hostname]['tags']['Service'] }}"
+
